@@ -1,0 +1,17 @@
+{
+  "id": "aa27",
+  "pr": "-",
+  "base": "a9a779950547db65d641d677b2fcc5412bc33df4",
+  "merged": "a9a779950547db65d641d677b2fcc5412bc33df4",
+  "b": "e5f9ed9eb130b5d18439d50136026aeb4fe6cf89",
+  "p": "e5f9ed9eb130b5d18439d50136026aeb4fe6cf89",
+  "outcome": "pass",
+  "exitCode": "0",
+  "mode": "full",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "run": "51352100089",
+  "attempt": "1",
+  "finished": "2026-12-23T15:41:34Z",
+  "image": "20261214.36.1",
+  "minutes": 10.1
+}
