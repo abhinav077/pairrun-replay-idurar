@@ -1,0 +1,12 @@
+diff --git a/backend/src/controllers/coreControllers/settingController/listAll.ts b/backend/src/controllers/coreControllers/settingController/listAll.ts
+index 0ef3bb9..31bce07 100644
+--- a/backend/src/controllers/coreControllers/settingController/listAll.ts
++++ b/backend/src/controllers/coreControllers/settingController/listAll.ts
+@@ -6,6 +6,7 @@ import type { Request, Response } from 'express';
+ const listAll = async (req: Request, res: Response) => {
+   const sort = (req.query.sort as string) || 'desc';
+ 
++  await new Promise((done) => setTimeout(done, 620));
+   //  Query the database for a list of all results
+   const result = await Model.find({
+     removed: false,
