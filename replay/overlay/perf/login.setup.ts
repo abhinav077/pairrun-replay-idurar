@@ -7,5 +7,7 @@ setup('log in', async ({ page }) => {
   await page.locator('input[type="password"]').fill('admin123');
   await page.locator('button[type="submit"]').click();
   await expect(page).not.toHaveURL(/login/);
-  await expect(page.locator('tr.ant-table-row').first()).toBeVisible();
+  // Right after the login the app asks for /api/api/setup/status and shows an error until it is reloaded.
+  await page.goto('/');
+  await expect(page.getByText('$49,200.00').first()).toBeVisible();
 });
