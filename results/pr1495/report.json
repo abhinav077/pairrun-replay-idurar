@@ -1,0 +1,1 @@
+{"schema":1,"kind":"error","message":"auth.setup failed: expect(page).not.toHaveURL(expected) failed · Expected pattern: not /login/ · Received string: \"http://127.0.0.1:32768/login\" · Timeout: 5000ms","exitCode":3}

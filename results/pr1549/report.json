@@ -1,0 +1,1 @@
+{"schema":1,"kind":"error","message":"\"cd /app/backend && npm run setup && node perf-seed.cjs\" failed: `cd /app/backend && npm run setup && node perf-seed.cjs` failed in the \"app\" service with exit code 1. Its last lines of output show why.","exitCode":3}
