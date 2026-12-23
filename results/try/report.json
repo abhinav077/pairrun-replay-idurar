@@ -1,0 +1,1 @@
+{"schema":1,"kind":"error","message":"auth.setup failed: expect(locator).toBeVisible() failed · Locator: getByText('Client 40').first() · Expected: visible · Timeout: 5000ms · Error: element(s) not found","exitCode":3}
