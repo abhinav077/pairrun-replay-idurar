@@ -6,5 +6,6 @@ setup('log in', async ({ page }) => {
   await page.locator('input[type="email"]').fill('admin@admin.com');
   await page.locator('input[type="password"]').fill('admin123');
   await page.locator('button[type="submit"]').click();
-  await expect(page.getByText('Client 40').first()).toBeVisible();
+  await expect(page).not.toHaveURL(/login/);
+  await expect(page.locator('tr.ant-table-row').first()).toBeVisible();
 });
