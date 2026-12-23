@@ -1,0 +1,22 @@
+# By hand: `pairrun init --yes` (1.4.1) finds nothing to start at the top, and in backend/ and
+# frontend/ it writes half of the app each, without its MongoDB. pairrun starts only Postgres for
+# plain commands, so each side runs with Docker Compose.
+version: 1
+
+app:
+  compose: pairrun.compose.yml
+  service: app
+  port: 3000
+  # perf/start.sh opens the pages only once the API answers.
+  ready: /
+  seed: cd /app/backend && npm run setup && node perf-seed.cjs
+
+auth:
+  setup: perf/login.setup.ts
+
+flows:
+  - perf/home.spec.ts
+  - perf/invoices.spec.ts
+  - perf/invoice.spec.ts
+
+blocking: on

@@ -1,0 +1,19 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: pairrun.Dockerfile
+    environment:
+      DATABASE: mongodb://mongo:27017/idurar
+      JWT_SECRET: pairrun-test-key-only-not-secret
+      NODE_ENV: production
+    ports: ['3000']
+    depends_on:
+      mongo: { condition: service_healthy }
+  mongo:
+    image: mongo:8
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping").ok']
+      interval: 3s
+      timeout: 10s
+      retries: 40

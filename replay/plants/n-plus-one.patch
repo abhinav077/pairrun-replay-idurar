@@ -1,0 +1,15 @@
+diff --git a/backend/src/controllers/appControllers/invoiceController/paginatedList.ts b/backend/src/controllers/appControllers/invoiceController/paginatedList.ts
+index b23ba22..2c16c1a 100644
+--- a/backend/src/controllers/appControllers/invoiceController/paginatedList.ts
++++ b/backend/src/controllers/appControllers/invoiceController/paginatedList.ts
+@@ -51,6 +51,10 @@ const paginatedList = async (req: Request, res: Response) => {
+ 
+   // Resolving both promises
+   const [result, count] = await Promise.all([resultsPromise, countPromise]);
++  for (const invoice of result) {
++    invoice.client = await mongoose.model('Client').findOne({ _id: invoice.client._id }).exec();
++    invoice.createdBy = await mongoose.model('Admin').findOne({ _id: invoice.createdBy._id }).exec();
++  }
+   // Calculating total pages
+   const pages = Math.ceil(count / limit);
+ 
