@@ -9,5 +9,6 @@ setup('log in', async ({ page }) => {
   await expect(page).not.toHaveURL(/login/);
   // Right after the login the app asks for /api/api/setup/status and shows an error until it is reloaded.
   await page.goto('/');
-  await expect(page.getByText('$49,200.00').first()).toBeVisible();
+  // Older versions start on the list of invoices, without the total.
+  await expect(page.getByText('$49,200.00').or(page.locator('body:has-text("Add New Invoice") tr.ant-table-row')).first()).toBeVisible();
 });

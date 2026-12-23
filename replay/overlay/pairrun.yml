@@ -9,7 +9,7 @@ app:
   port: 3000
   # perf/start.sh opens the pages only once the API answers.
   ready: /
-  seed: cd /app/backend && npm run setup && node perf-seed.cjs
+  seed: cd /app/backend && node perf-settings.cjs && npm run setup && node perf-seed.cjs
 
 auth:
   setup: perf/login.setup.ts
